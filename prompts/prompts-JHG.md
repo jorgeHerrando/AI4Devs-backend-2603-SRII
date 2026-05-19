@@ -157,3 +157,8 @@ Implement `@backend/US/US-01-get-candidates-for-position.md` following the best 
 Act as senior software engineer
 
 Implement `@backend/US/US-01-get-candidates-for-position.md` following the best practices defined in `@backend/src/documentation`
+
+
+# Prompt 5
+
+Create curls for the 2 User Stories created in order to try them out
