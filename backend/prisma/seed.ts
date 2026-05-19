@@ -3,6 +3,15 @@ import { PrismaClient } from '@prisma/client';
 const prisma = new PrismaClient();
 
 async function main() {
+  const existingCompany = await prisma.company.findFirst({
+    where: { name: 'LTI' },
+  });
+
+  if (existingCompany) {
+    console.log('Database already seeded. Skipping.');
+    return;
+  }
+
   // Create Companies
   const company1 = await prisma.company.create({
     data: {

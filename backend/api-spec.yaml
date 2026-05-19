@@ -152,6 +152,121 @@ paths:
           description: Bad request (invalid input data)
         '500':
           description: Internal server error
+  /candidates/{id}/stage:
+    put:
+      summary: Update candidate interview stage
+      description: Updates Application.currentInterviewStep for a candidate's application (Kanban drag-and-drop).
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+          description: Candidate ID
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - currentInterviewStep
+              properties:
+                applicationId:
+                  type: integer
+                  minimum: 1
+                  description: Application to update (preferred when available from list endpoint)
+                positionId:
+                  type: integer
+                  minimum: 1
+                  description: Position ID (used with candidate id when applicationId is omitted)
+                currentInterviewStep:
+                  type: integer
+                  minimum: 1
+                  description: Target InterviewStep ID
+      responses:
+        '200':
+          description: Stage updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  applicationId:
+                    type: integer
+                  candidateId:
+                    type: integer
+                  positionId:
+                    type: integer
+                  currentInterviewStep:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                      name:
+                        type: string
+                      orderIndex:
+                        type: integer
+                  message:
+                    type: string
+        '400':
+          description: Invalid request
+        '404':
+          description: Candidate, application, or interview step not found
+        '422':
+          description: Interview step not in position hiring flow
+        '500':
+          description: Internal server error
+  /positions/{id}/candidates:
+    get:
+      summary: Get candidates in process for a position
+      description: Returns all applications for the given position with candidate name, current interview step, and average interview score.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+          description: Position ID
+      responses:
+        '200':
+          description: List of candidates in the hiring pipeline for this position
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    applicationId:
+                      type: integer
+                    candidateId:
+                      type: integer
+                    fullName:
+                      type: string
+                    currentInterviewStep:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        orderIndex:
+                          type: integer
+                    averageScore:
+                      type: number
+                      nullable: true
+                    applicationDate:
+                      type: string
+                      format: date-time
+        '400':
+          description: Invalid position ID format
+        '404':
+          description: Position not found
+        '500':
+          description: Internal server error
   /upload:
     post:
       summary: Upload a file

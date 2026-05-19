@@ -126,6 +126,14 @@ export class Candidate {
         }
     }
 
+    static async exists(id: number): Promise<boolean> {
+        const candidate = await prisma.candidate.findUnique({
+            where: { id },
+            select: { id: true },
+        });
+        return candidate !== null;
+    }
+
     static async findOne(id: number): Promise<Candidate | null> {
         const data = await prisma.candidate.findUnique({
             where: { id: id },
